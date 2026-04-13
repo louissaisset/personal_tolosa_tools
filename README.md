@@ -11,9 +11,6 @@ Install the tool locally in editable mode (recommended for development) or with 
 ```bash
 # Standard installation (includes all runtime dependencies)
 pip install -e .
-
-# With development & testing tools
-pip install -e ".[dev]"
 ```
 > **Note**: Requires Python 3.9+ and automatically installs `geopandas`, `shapely`, `numpy`, `pandas`, and `matplotlib`.
 
@@ -74,5 +71,5 @@ Geometric thresholds are automatically derived from your `reso` value if not exp
 
 ### Interactive Polygon Selection
 When `--kept_poly` is omitted, the tool plots candidate polygons and prompts you to enter space-separated indices of shore polygons to keep. Provide `--kept_poly 0 2 5` to skip the prompt in automated workflows.
-```
+
 
