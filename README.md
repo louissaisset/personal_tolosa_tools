@@ -26,9 +26,10 @@ preprocess-meshtool
 preprocess-meshtool -m D
 preprocess-meshtool --method extended
 
-# Use a custom LTM file via environment variable
+# Use a custom LTM file via environment variable or a keyword (the same is true for the bathy file (TIF_DEFAULT_PATH or --tif_file)
 export MESHTOOL_LTM_PATH="/data/coastal/LTM_REGION.shp"
 preprocess-meshtool -m E
+preprocess-meshtool -m E --ltm_file /data/coastal/LTM_REGION.shp
 
 # Use specific files  
 preprocess-meshtool --shp_file my_EXTER_boundary.shp 
