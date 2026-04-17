@@ -40,10 +40,10 @@ shp_file_interior: {shp_file_interior}
 physical_tag_interior: {physical_tag_interior}
  
 # Mesh file path for regional file creation
-msh_file: 
+msh_file: {msh_file}
  
 # File of regional.depth-ele.a to use for diagnostic
-projBathyFile: 
+projBathyFile: {projBathyFile}
  
 # Coordinate system of the QGIS project
 # stereo : EPSG 9809 - WGS 84 : +proj=sterea +lat_0=XXXX +lon_0=YYYY +k=1 +x_0=X0 +y_0=Y0 +datum=WGS84 +units=m +no_defs

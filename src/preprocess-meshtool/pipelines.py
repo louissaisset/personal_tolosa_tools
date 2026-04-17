@@ -210,7 +210,6 @@ def pipe_methode_t(args, verbose=True) -> None:
     if tif_crs == shp_crs:
         p_ok("CRS match - skipping reprojection.")
         final_data      = clipped
-        final_transform = clip_transform
         final_meta      = clipped_meta.copy()
         final_meta["crs"] = shp_crs
     else:
@@ -279,8 +278,17 @@ def pipe_methode_y(args, verbose=True) -> str:
     shp_file_interior = args.shp_file_interior
     reso              = args.reso
     
+    
+    # Default completion for future meshtool files
+    path_to_future_files = shp_file.parent
+    msh_file          = path_to_future_files / f"{shp_file.stem.split('.')[0]}.msh"
+    projBathyFile     = path_to_future_files / 'regional.depth-ele.a'
+    
     # Read contents
     input_srs = proc._get_proj4(shp_file)
+    # Correct 'stere' into 'sterea'
+    if '+proj=stere ' in input_srs:
+        input_srs = input_srs.replace('+proj=stere ', '+proj=sterea ')
     exterior_tags = proc._read_physical_tags(shp_file)
     
     # Select contents
@@ -304,17 +312,27 @@ def pipe_methode_y(args, verbose=True) -> str:
         input_srs             = input_srs,
         min_size              = reso,
         physicals_bc          = physicals_bc,
+        msh_file              = msh_file, 
+        projBathyFile         = projBathyFile, 
     )
     
     # Write and save
     if args.method in ["yaml_meshtool", "Y"]:
-        args.save_in.write_text(content, encoding="utf-8")
-        print(f"[yaml] Written to: {args.save_in}")
+        filename = args.save_in
     else:
-        output_path = args.workdir / f"MESHTOOL_YAML.yaml"
-        output_path.write_text(content, encoding="utf-8")
-        print(f"[yaml] Written to: {output_path}")
-        
+        filename = args.workdir / "MESHTOOL_YAML.yaml"
+    filename.write_text(content, encoding="utf-8")
+    p_ok(f"Written to: {filename}", args.verbose)
+    
+    command = ("conda activate meshtool-env; "
+               f"python3 -m meshtool {filename} -tool create_mesh; "
+               f"python3 -m meshtool {filename} -tool bathy_smooth; "
+               f"python3 -m meshtool {filename} -tool regional_grid; "
+               f"python3 -m meshtool {filename} -tool diagnostic")
+    
+    p_ok("Run the following command:", args.verbose)
+    p_ok(command, args.verbose)
+    
     return content
 
 # Registry for easy dispatch & future extension
