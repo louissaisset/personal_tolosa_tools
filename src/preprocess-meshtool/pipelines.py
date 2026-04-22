@@ -47,7 +47,10 @@ def pipe_methode_c(EXTER_gdf, LTM_gdf, args, verbose=True) -> GeoDataFrame:
     result = proc._merge_infra_and_coastline(
         infra_lines, infra_buff_merged, clean_inner_lines, args, verbose
         )
-        
+    
+    # Clean the columns
+    result = result[['physical'] + [result.geometry.name]]
+    
     # Save the results
     result.to_file(args.save_in)
     args.shp_file_interior = args.save_in
@@ -70,6 +73,9 @@ def pipe_methode_d(EXTER_gdf, LTM_gdf, args, verbose=True) -> GeoDataFrame:
     not_so_clean_lines = proc._build_outer_boundary_lines(BND_buff, clean_polys, clean_inner_lines, args, verbose)
     result             = proc._remove_spurious_loops(not_so_clean_lines, args, verbose)
     
+    # Clean the columns
+    result = result[['physical'] + [result.geometry.name]]
+    
     # Save the results
     result.to_file(args.save_in)
     args.shp_file = args.save_in
@@ -90,6 +96,9 @@ def pipe_methode_e(EXTER_gdf, LTM_gdf, args, verbose=True) -> GeoDataFrame:
     clean_polys   = proc._remove_small_islands(smoothed, args, verbose)
     result        = proc._polygons_to_lines(clean_polys, BND_buff, verbose)
     
+    # Clean the columns
+    result = result[['physical'] + [result.geometry.name]]
+    
     # Save the results
     result.to_file(args.save_in)
     args.shp_file_interior = args.save_in
@@ -109,6 +118,9 @@ def pipe_methode_o(EXTER_gdf, LTM_gdf, args, verbose=True) -> GeoDataFrame:
         LTM_gdf, BND_buff_proj, BND.crs, args, verbose
     )
     
+    # Clean the columns
+    result = result[['physical'] + [result.geometry.name]]
+    
     # Save the results
     result.to_file(args.save_in)
     args.shp_file_interior = args.save_in
@@ -124,6 +136,9 @@ def pipe_method_p(LTM_gdf, args, verbose=True) -> GeoDataFrame:
     
     poly_stereo = proc._create_EXTER_polygon(LTM_gdf, args, verbose=verbose)
     result = proc._cut_EXTER_add_physical(LTM_gdf, poly_stereo, args, verbose=verbose)
+    
+    # Clean the columns
+    result = result[['physical'] + [result.geometry.name]]
     
     file = args.save_in if args.method in ["polygon_exter", "P"] else args.workdir / 'EXTER.shp'
     result.to_file(file)

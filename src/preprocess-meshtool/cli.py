@@ -82,6 +82,7 @@ def parse_args() -> argparse.Namespace:
               "    - 'corrected',     'C' : keep inner lines with buffered infrastructures. (default)"
               "    - 'only_infra',    'O' : keep only buffered infras. (for later mesh depth correction)"
               "    - 'yaml_meshtool', 'Y' : create a default yaml file corresponding to the shp files and arguments"
+              "    - 'tif_projcut',   'T' : reads the tif file and cuts and projects it to the shp domain"
               ),
         )
     parser.add_argument(
