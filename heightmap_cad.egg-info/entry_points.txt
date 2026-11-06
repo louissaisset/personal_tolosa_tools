@@ -1,0 +1,3 @@
+[console_scripts]
+heightmap-cad = heightmap_cad.main:main
+heightmap-cad-meshtool = heightmap_cad.meshtool_cli:main
