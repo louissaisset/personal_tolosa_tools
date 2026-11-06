@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atoll-tool"
+version = "0.1.0"
+description = "Synthetic atoll bathymetries as heightmap_cad projects"
+requires-python = ">=3.10"
+dependencies = ["heightmap-cad"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "scipy"]
+
+[tool.setuptools]
+py-modules = ["atoll", "linear_reef", "common", "reef_extras", "smooth_atoll"]
+
+# reef_extras registers extra heightmap_cad types (channel_blend, spur_pattern, supergaussian);
+# the editor imports it at startup so it can open projects built by smooth_atoll.
+[project.entry-points."heightmap_cad.plugins"]
+reef_extras = "reef_extras"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
